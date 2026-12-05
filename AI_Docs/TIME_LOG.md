@@ -104,3 +104,52 @@ intervening idle gap is excluded.
 The ignore-rule review adds one minute, rounded from the recorded
 10:56:41–10:57:23 interval. Earlier work in this turn is unmeasured; the
 intervening idle gap is excluded.
+
+## November 23, 2026
+
+**Daily total recorded: 6 minutes (elapsed-time estimates).**
+
+| Work step | Estimated minutes |
+| --- | ---: |
+| Review active guidance and Steam sources; implement initial metadata and analysis modules | 4 |
+| Audit Plan-06 through Plan-13 evidence and add targeted tests | 2 |
+
+This is rounded from the recorded 11:01?11:05 AM America/Denver interval.
+Subsequent implementation, testing, live checking and waiting during this session
+are unmeasured and excluded rather than estimated. The audit adds two minutes, rounded from the recorded 11:47?11:49 AM interval;
+the intervening gap is excluded. No earlier project time is included.
+
+## November 24, 2026
+
+**Daily total recorded: 0 minutes (no sufficiently measured active interval).**
+
+| Work step | Recorded minutes |
+| --- | ---: |
+| Unmeasured guidance review, regression work and attempted checks | 0 |
+
+The session included long command and test waits; active work could not be
+separated reliably from those waits. It is therefore unmeasured and excluded
+from the total rather than estimated.
+
+## November 30, 2026
+
+**Daily total recorded: 15 minutes (elapsed-time estimates).**
+
+| Work step | Estimated minutes |
+| --- | ---: |
+| Review requested criteria, guidance and existing behavior | 1 |
+| Implement cache retry, analysis, chart and interface changes | 3 |
+| Run checks, review results and record acceptance evidence | 3 |
+| Review outstanding criteria and attempt rendered inspection | 1 |
+| Run bounded live API checks and record coverage | 2 |
+| Expand interaction coverage and rerun checks | 2 |
+| Review remaining criteria and browser availability | 1 |
+| Improve result presentation and verify synthetic journey | 2 |
+
+The estimate is rounded from the recorded 11:49:31–11:56:55 America/Denver
+interval. Parallel checks and overlapping work are counted once; the allocation
+among steps is estimated. Earlier activity is not included.
+The additional five minutes are rounded from 11:57:36–12:02:57, with the gap
+after the first interval excluded and overlapping checks counted once.
+The additional three minutes are rounded from 12:05:34–12:07:55, with the gap
+after the prior interval excluded and overlapping checks counted once.

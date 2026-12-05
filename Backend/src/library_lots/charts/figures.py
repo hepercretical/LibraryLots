@@ -1,0 +1,43 @@
+﻿"""Lets-Plot SVG figures generated in memory from the analysis result tables."""
+
+from textwrap import fill
+
+from lets_plot import aes, coord_flip, geom_bar, ggplot, ggsize, labs
+from lets_plot.plot.core import _to_svg
+
+
+def chart_data(result):
+    """Select exactly the rows and values rendered in the figures."""
+    value = result["value"][:10]
+    genres = result["stats"]["genres"][:10]
+    return (
+        {
+            "game": [fill(f"{r['name'] or 'App'} ({r['appid']})", 28) for r in value],
+            "cost": [r["cost_per_hour"] for r in value],
+        },
+        {"genre": [fill(r["genre"], 28) for r in genres], "hours": [r["hours"] for r in genres]},
+    )
+
+
+def figures(result):
+    value, genres = chart_data(result)
+    output = {}
+    if value["game"]:
+        plot = (
+            ggplot(value, aes(x="game", y="cost"))
+            + geom_bar(stat="identity")
+            + coord_flip()
+            + labs(title="Current-price cost per hour", x="Game", y="USD per recorded hour")
+            + ggsize(700, 400)
+        )
+        output["value"] = _to_svg(plot, None)
+    if genres["genre"]:
+        plot = (
+            ggplot(genres, aes(x="genre", y="hours"))
+            + geom_bar(stat="identity")
+            + coord_flip()
+            + labs(title="Recorded playtime by genre", x="Genre", y="Allocated hours")
+            + ggsize(700, 400)
+        )
+        output["genres"] = _to_svg(plot, None)
+    return output

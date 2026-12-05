@@ -170,6 +170,9 @@ exports, styles and tests together when moving code.
 
 ## Data and analysis rules
 
+- The human's public SteamID64 for requested live project checks is
+  `76561198199642145`. Use it only for a bounded live check requested by the
+  human; automated tests remain synthetic and never require live Steam.
 - Treat SteamIDs as strings to avoid JavaScript integer precision loss.
 - Parse Steam profile URLs, then call fixed Steam endpoints. Do not fetch an
   arbitrary address supplied in the profile field.
