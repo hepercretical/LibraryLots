@@ -139,6 +139,10 @@ Analysis v1 uses Polars for filters, sorting and totals. Genre playtime splits
 each played game's lifetime hours equally among its unique genres; games with
 missing genres contribute to account totals but not genre totals. Recent minutes
 are reported separately when provided, and do not establish session frequency.
+Value ranking v2 divides positive current US/USD prices by positive recorded
+hours and sorts from lowest cost per hour to highest, with ties by normalized
+name and AppID. Free and other zero-price games still contribute to the library
+and its other analyses when eligible.
 NumPy cosine similarity compares a binary candidate genre vector against the
 playtime-weighted genre vector. Zero and missing vectors produce no match.
 Scores are relative similarity, not probabilities; ties use case-folded name

@@ -20,9 +20,10 @@ do not carry over. This task updates guidance only; it does not implement the ap
 - Use React with Vite for the frontend. All data analysis runs in Python on the
   backend using **Polars, NumPy and Lets-Plot** (Python package `lets-plot`).
   JavaScript presents results; it does not duplicate analytical calculations.
-- Answer two primary questions: which owned game has the highest current Steam
-  price per recorded hour, and which unplayed owned games best match the person's
-  played games, emphasizing games they play frequently.
+- Answer two primary questions: which played owned game with a positive current
+  Steam price has the lowest price per recorded hour, and which unplayed owned
+  games best match the person's played games, emphasizing games they play
+  frequently.
 - Current store price is a proxy, never the amount paid or purchase history.
   Document region, currency, sale-price basis, timestamps and missing values.
 - Run and test locally. No database, Neon, Netlify or hosting is selected or

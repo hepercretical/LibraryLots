@@ -37,7 +37,7 @@ def figures(result):
             + geom_bar(stat="identity")
             + scale_x_discrete(limits=list(reversed(value["game"])))
             + coord_flip()
-            + labs(title="Current-price cost per hour", x="Game", y="USD per recorded hour")
+            + labs(title="Lowest current-price cost per hour", x="Game", y="USD per recorded hour")
             + ggsize(700, max(220, 100 + 54 * len(value["game"])))
         )
         output["value"] = _to_svg(plot, None)

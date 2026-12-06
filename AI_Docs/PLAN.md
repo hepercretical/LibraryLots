@@ -62,9 +62,9 @@ nine-day schedule and cannot move deferred-document work into these dates.
 
 ## Required analytical answers and evidence
 
-1. **Which owned game has the highest current Steam store price per recorded
-   hour played?** This identifies a game to consider revisiting. It measures
-   current-price cost per hour, not actual spending or subjective enjoyment.
+1. **Which played owned game with a positive current Steam store price has the
+   lowest price per recorded hour?** This identifies the best value by current
+   store price and recorded playtime. Purchase prices are unavailable.
 2. **Which owned, unplayed games most closely match the genres/themes of played
    games, with stronger evidence from frequently played games?** Explain matches
    using available metadata and playtime; never promise enjoyment.
@@ -73,8 +73,8 @@ nine-day schedule and cannot move deferred-document work into these dates.
 | --- | --- | --- |
 | Dataset | Normalized imported Steam library joined by AppID to Steam metadata | Typed schema, provenance, timestamps and repeatable synthetic fixture |
 | Python analysis | Both questions and supporting statistics in Polars/NumPy | Known-answer Python tests and working local UI |
-| Filter | Unplayed candidates; played games with usable prices for value ranking | Explicit Polars filter and boundary tests |
-| Sort | Descending cost/hour and descending recommendation scores | Stable ordering and tie tests |
+| Filter | Unplayed candidates; played games with positive comparable prices for value ranking | Explicit Polars filter and boundary tests |
+| Sort | Ascending cost/hour and descending recommendation scores | Stable ordering and tie tests |
 | Aggregation | Total hours and playtime grouped by genre/theme | Explicit Polars aggregation with known totals |
 | Lets-Plot | Value ranking and preference summary charts | Python-generated figures matching result tables |
 
@@ -209,15 +209,22 @@ passed on November 18; prices and genres await Plan-06 enrichment.
 **Target:** November 20, 2026. **Dependencies:** Plan-05, Plan-06.
 
 - [x] In Python calculate hours = recorded_minutes / 60 and current-price
-      cost/hour = current_price / hours for known positive hours and known price.
-- [x] Filter eligible rows with Polars and sort highest cost/hour first with
+      cost/hour = current_price / hours when both values are known and positive.
+- [x] Filter eligible rows with Polars and sort lowest cost/hour first with
       deterministic ties; compare one currency/region/price basis at a time.
 - [x] Keep zero-hour games in a separate Unplayed group with no numeric cost/hour.
-      Exclude missing-price or unknown-playtime rows with a visible explanation.
-- [x] Show the highest eligible result and ranked alternatives with price, hours,
+      Explain the exclusion of zero prices, missing prices and unknown playtime.
+- [x] Show the lowest eligible result and ranked alternatives with price, hours,
       currency, timestamp and the current-price estimate explanation.
 - [x] Tests cover known arithmetic, subhour playtime, zero price/hours, nulls,
       malformed values, ties, no eligible games and currency mismatch.
+
+December 5 best-value revision: the ranking and figure exclude games with a
+zero current price. In the regression test, a 30 USD game with ten hours ranks
+first at 3 USD/hour, ahead of two 15 USD/hour games. The free game still appears
+in the library and totals. The backend suite passed 37 tests and the frontend
+suite passed 15. Lint, format and build checks passed, and the restarted local
+backend answered the Vite health request.
 
 ## Plan-08: Aggregate playtime and preference evidence
 
