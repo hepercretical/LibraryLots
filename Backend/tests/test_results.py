@@ -17,7 +17,6 @@ def test_known_value_statistics_and_similarity():
     assert [(r["appid"], r["cost_per_hour"]) for r in result["value"]] == [
         (101, 15),
         (105, 15),
-        (102, 0),
     ]
     assert result["stats"]["total_hours"] == 4
     assert result["stats"]["played"] == 3
@@ -38,6 +37,21 @@ def test_filters_and_empty_results():
     assert analyze([])["stats"]["unknown"] == 0
 
 
+def test_value_ranks_lowest_paid_cost_first_and_keeps_free_games_in_the_library():
+    rows = fixture()
+    rows.append(dict(rows[0], appid=106, name="Long play", playtime_minutes=600))
+    result = analyze(rows)
+    assert [(row["appid"], row["cost_per_hour"]) for row in result["value"]] == [
+        (106, 3),
+        (101, 15),
+        (105, 15),
+    ]
+    free_only = analyze(rows, name="Free Flight")
+    assert free_only["value"] == []
+    assert free_only["stats"]["total_hours"] == 1
+    assert free_only["games"][0]["price"] == 0
+
+
 def test_filtered_candidates_use_played_evidence_from_the_owned_library():
     result = analyze(fixture(), status="unplayed")
     assert [row["appid"] for row in result["similar"]] == [103]
@@ -49,6 +63,7 @@ def test_filtered_candidates_use_played_evidence_from_the_owned_library():
 def test_price_boundaries_and_mismatch():
     rows = fixture()
     rows[0]["playtime_minutes"] = 30
+    rows[1]["current_price_minor"] = 100
     rows[1]["currency"] = "EUR"
     rows[4]["current_price_minor"] = None
     result = analyze(rows)
@@ -74,9 +89,11 @@ def test_store_price_missing_free_and_retry():
 def test_figures_render_from_fixture_results():
     from library_lots.charts.figures import chart_data, figures
 
-    result = analyze(fixture())
+    rows = fixture()
+    rows.append(dict(rows[0], appid=106, name="Long play", playtime_minutes=600, genres=[]))
+    result = analyze(rows)
     value_data, genre_data = chart_data(result)
-    assert value_data["cost"] == [15, 15, 0]
+    assert value_data["cost"] == [3, 15, 15]
     assert genre_data["hours"] == [2, 2]
     output = figures(result)
     assert "<svg" in output["value"] and "<svg" in output["genres"]

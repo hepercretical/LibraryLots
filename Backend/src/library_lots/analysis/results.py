@@ -1,5 +1,6 @@
 ﻿"""Version 1 analysis: lifetime hours; equal allocation among a game's genres.
 
+Value ranking v2 compares positive current prices per recorded hour, lowest first.
 Similarity is cosine against the lifetime-hour genre vector. Each played game's
 hours are split equally across its unique genres. Candidate vectors are binary.
 Scores are relative similarities, not probabilities or evidence of enjoyment.
@@ -81,7 +82,7 @@ def analyze(rows, name="", status="all", genre="", sort="name"):
     )
     eligible = (
         played.filter(
-            (pl.col("current_price_minor") >= 0)
+            (pl.col("current_price_minor") > 0)
             & (pl.col("currency") == "USD")
             & (pl.col("region") == "US")
             & (pl.col("price_basis") == "final individual price")
@@ -93,7 +94,7 @@ def analyze(rows, name="", status="all", genre="", sort="name"):
                 "cost_per_hour"
             ),
         )
-        .sort(["cost_per_hour", "_name", "appid"], descending=[True, False, False])
+        .sort(["cost_per_hour", "_name", "appid"])
     )
     value = eligible.drop("_name").to_dicts()
     weights = {}

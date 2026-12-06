@@ -67,12 +67,13 @@ appear to equal the account total. Label coverage for missing metadata.
 
 ## Pick a game: current-price value opportunity
 
-Ask: **Which played game has the highest current Steam price per recorded hour?**
+Ask: **Which played game with a positive Steam price has the lowest current price
+per recorded hour?**
 
 Use current final individual-game store price divided by lifetime recorded
 minutes / 60. Include an active discount if returned. Compare only the selected
-region/currency and price basis. Sort descending at full precision; break ties
-by normalized game name then AppID, and round only for display.
+region/currency and price basis. Rank lowest cost per hour first at full precision.
+Break ties by normalized game name, then AppID. Round only for display.
 
 Beside the result show game, price, currency, region, recorded hours, cost/hour,
 price timestamp and: **Based on today's Steam store price and recorded playtime,
@@ -83,11 +84,11 @@ For example, a fixture price of USD 30 and 120 recorded minutes yields USD 15/ho
 This is a synthetic arithmetic example, not a current Steam price.
 
 - Zero hours: show **Unplayed** and no numeric cost/hour; keep this group separate.
-- Known free price with positive hours: valid zero cost/hour.
+- Zero store prices are excluded from the ranking. These games still count in the
+  library, playtime statistics and similarity analysis when eligible.
 - Missing/delisted/regional price or unknown hours: unavailable, with explanation.
 - No eligible rows: explain why without manufacturing a winner.
-- This metric is a prompt to consider revisiting an owned game; it does not measure
-  enjoyment, value as a person, waste, or money that can be recovered by playing.
+- A low estimate indicates more recorded playtime for the current store price.
 
 ## Pick a game: similar unplayed recommendations
 

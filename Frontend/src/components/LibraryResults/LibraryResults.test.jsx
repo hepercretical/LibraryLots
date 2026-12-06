@@ -21,6 +21,8 @@ test('shows analysis and sends filters to the backend', async () => {
   const user = userEvent.setup();
   render(<LibraryResults library={{ token: 'test' }} />);
   expect(await screen.findByText(/Recorded hours: 2/)).toBeVisible();
+  expect(screen.getByText(/No played games with a positive Steam price/)).toBeVisible();
+  expect(screen.getByText(/Free games and other zero-price titles are excluded/)).toBeVisible();
   await user.type(screen.getByLabelText('Game name'), 'Puzzle');
   await waitFor(() =>
     expect(fetch).toHaveBeenCalledWith(
@@ -85,7 +87,7 @@ test('shows the price result and switches to a similarity explanation', async ()
   const user = userEvent.setup();
   render(<LibraryResults library={{ token: 'test' }} />);
   expect(
-    await screen.findByRole('table', { name: 'Current-price value ranking, highest first' }),
+    await screen.findByRole('table', { name: 'Current-price value ranking, lowest cost first' }),
   ).toBeVisible();
   await user.click(screen.getByRole('button', { name: 'Similar unplayed games' }));
   expect(screen.getByText(/Similarity 1.00/)).toHaveTextContent('Puzzle');
@@ -129,6 +131,7 @@ test('presents the leading value outside the scrolling table and explains an emp
   render(<LibraryResults library={{ token: 'test', imported_at: '2026-11-30' }} />);
   expect(await screen.findByText(/No genre playtime chart/)).toBeVisible();
   const lead = screen.getByRole('region', { name: 'Leading value opportunity' });
+  expect(lead).toHaveTextContent('Lowest current-price cost per hour');
   expect(lead).toHaveTextContent('A very long game name');
   expect(lead).toHaveTextContent('5.00 USD per recorded hour');
   expect(lead).toHaveTextContent('2026-11-30');

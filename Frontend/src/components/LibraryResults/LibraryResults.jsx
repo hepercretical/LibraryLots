@@ -195,15 +195,17 @@ export default function LibraryResults({ library, filterState, journeyState }) {
           </button>
           {journey === 'value' && (
             <section>
-              <h3>Current-price value opportunities</h3>
+              <h3>Best value by current Steam price</h3>
               <p>
-                Based on the retrieved Steam store price and recorded playtime, not what you paid.
-                Missing prices and unknown or zero playtime are excluded.
+                A lower cost per hour means more recorded playtime for the current Steam price. This
+                estimate uses the retrieved store price. Purchase prices are unavailable. Free games
+                and other zero-price titles are excluded, along with games missing prices or
+                recorded playtime and games with zero hours.
               </p>
               {data.value.length > 0 && (
                 <section aria-label="Leading value opportunity">
                   <p>
-                    Highest current-price cost per hour:{' '}
+                    Lowest current-price cost per hour:{' '}
                     {data.value[0].name || `App ${data.value[0].appid}`} —{' '}
                     {data.value[0].cost_per_hour.toFixed(2)} USD per recorded hour;{' '}
                     {data.value[0].hours.toFixed(2)} recorded hours; current Steam price{' '}
@@ -220,11 +222,13 @@ export default function LibraryResults({ library, filterState, journeyState }) {
                   className="table-scroll"
                 >
                   <table>
-                    <caption>Current-price value ranking, highest first</caption>
+                    <caption>Current-price value ranking, lowest cost first</caption>
                     <thead>
                       <tr>
                         <th scope="col">Game</th>
-                        <th scope="col">USD per hour</th>
+                        <th scope="col" aria-sort="ascending">
+                          USD per hour
+                        </th>
                         <th scope="col">Hours</th>
                         <th scope="col">Current Steam price</th>
                         <th scope="col">Retrieved</th>
@@ -249,8 +253,8 @@ export default function LibraryResults({ library, filterState, journeyState }) {
                 </div>
               ) : (
                 <p>
-                  No eligible games in the current selection. Reset filters or retry enrichment to
-                  look for available prices.
+                  No played games with a positive Steam price in this selection. Reset filters or
+                  retry enrichment to look for available prices.
                 </p>
               )}
               {data.figures?.value && (
@@ -262,8 +266,8 @@ export default function LibraryResults({ library, filterState, journeyState }) {
                     />
                   </div>
                   <figcaption>
-                    Top 10 games; US Steam Store prices in USD. Retrieval times are listed in the
-                    table.
+                    Up to 10 played games with the lowest cost per hour, using US Steam Store prices
+                    in USD. Retrieval times are listed in the table.
                   </figcaption>
                 </figure>
               )}
