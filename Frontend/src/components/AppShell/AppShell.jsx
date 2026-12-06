@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import Header from '../Header/Header.jsx';
+import LibraryResults from '../LibraryResults/LibraryResults.jsx';
 
 const messages = {
   invalid_input: 'Enter a 17-digit SteamID64 or a Steam Community profile URL.',
@@ -16,6 +17,8 @@ export default function AppShell() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [library, setLibrary] = useState(null);
+  const filterState = useState({ name: '', status: 'all', genre: '', sort: 'name' });
+  const journeyState = useState('value');
   const request = useRef(null);
   async function load(event) {
     event.preventDefault();
@@ -77,6 +80,8 @@ export default function AppShell() {
                 setPending(false);
               }
               setLibrary(null);
+              filterState[1]({ name: '', status: 'all', genre: '', sort: 'name' });
+              journeyState[1]('value');
               setError('');
               setProfile(event.target.value);
             }}
@@ -105,19 +110,26 @@ export default function AppShell() {
               <a href="https://steamcommunity.com/">Steam</a>.
             </p>
             {library.partial && <p>Some game details were unavailable; this import is partial.</p>}
+            {library.token && library.games.length > 0 && (
+              <LibraryResults
+                library={library}
+                filterState={filterState}
+                journeyState={journeyState}
+              />
+            )}
             {library.games.length === 0 ? (
               <p>
                 {library.partial
                   ? 'No usable game rows were returned.'
                   : 'No games were returned in this visible library.'}
               </p>
-            ) : (
+            ) : !library.token ? (
               <ul>
                 {library.games.map((game) => (
                   <li key={game.appid}>{game.name || `App ${game.appid}`}</li>
                 ))}
               </ul>
-            )}
+            ) : null}
           </section>
         )}
         <p>

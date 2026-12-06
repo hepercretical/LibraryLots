@@ -84,8 +84,8 @@ The Polars v1 dataset uses one row per valid AppID, with minutes and nullable
 recent playtime, import source and time, and nullable fields for future price and
 genre/theme enrichment. Duplicate AppIDs keep the first valid row; duplicates,
 malformed rows, invalid identifiers and missing lifetime playtime mark the
-import partial. Unknown minutes remain null. Store enrichment is not implemented
-in Plan-05; all such fields are unavailable until Plan-06. The synthetic fixture
+import partial. Unknown minutes remain null. Store enrichment uses the US region and the public undocumented per-AppID
+Store endpoint; unavailable prices and genres remain null. The synthetic fixture
 in Data/fixtures is separate from live imports and remains safe to track.
 
 On November 18, 2026, the authorized public profile was checked with the
@@ -112,3 +112,39 @@ Git ignore checks confirmed exclusion of Backend/.env, .venv, node_modules and
 dist. Protected tracked files have no differences from Git HEAD.
 Plan-02 criteria are satisfied by this scaffold and verification. All six
 acceptance checkboxes were marked complete with human authorization.
+
+On November 23, a bounded live backend check used the human-supplied public
+profile. It imported 131 rows with no normalization partial flag, then requested
+Store metadata for only the first 20 owned AppIDs: 19 had a known US/USD price
+and 20 had genres. The partial dataset produced 12 eligible value rows, seven
+similarity results and both SVG figures. This was a backend check, not a full
+browser journey or complete library enrichment. The selected Store endpoint is
+undocumented; missing prices remain unknown. Steam Web API Terms and official
+Web API documentation were reviewed on November 23 before the work.
+
+## Analysis and Store metadata
+
+The local API keeps one selected snapshot in memory. Store enrichment requests up to
+500 uncached owned AppIDs per attempt sequentially, stops on HTTP 429, uses five-second timeouts
+and caches complete metadata in memory for one hour (up to 2,000 entries).
+Retry is user initiated; entries beyond the 500-AppID bound remain unavailable.
+On a retry, previously unrequested rows are attempted first, while the original
+library order is retained. Each attempt is sequential with no automatic retries;
+HTTP 429 stops the attempt. Partial or unavailable rows can be retried later.
+The selected US Store region is not inferred from the account. The final
+individual-game USD price, including an active discount, is a current-price
+proxy rather than the amount paid. No currency conversion is performed.
+
+Analysis v1 uses Polars for filters, sorting and totals. Genre playtime splits
+each played game's lifetime hours equally among its unique genres; games with
+missing genres contribute to account totals but not genre totals. Recent minutes
+are reported separately when provided, and do not establish session frequency.
+NumPy cosine similarity compares a binary candidate genre vector against the
+playtime-weighted genre vector. Zero and missing vectors produce no match.
+Scores are relative similarity, not probabilities; ties use case-folded name
+and AppID. The Python Lets-Plot package renders SVG figures in memory; the
+corresponding displayed lists are derived from the same analysis results.
+Filters select the games shown and the recommendation candidates; the played
+preference evidence uses the selected account's full available library, so an
+unplayed-only filter does not erase the evidence needed to score candidates.
+The Store endpoint may change or omit data, and genres are not Steam themes.

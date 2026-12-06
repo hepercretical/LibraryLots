@@ -104,3 +104,87 @@ intervening idle gap is excluded.
 The ignore-rule review adds one minute, rounded from the recorded
 10:56:41–10:57:23 interval. Earlier work in this turn is unmeasured; the
 intervening idle gap is excluded.
+
+## November 23, 2026
+
+**Daily total recorded: 6 minutes (elapsed-time estimates).**
+
+| Work step | Estimated minutes |
+| --- | ---: |
+| Review active guidance and Steam sources; implement initial metadata and analysis modules | 4 |
+| Audit Plan-06 through Plan-13 evidence and add targeted tests | 2 |
+
+This is rounded from the recorded 11:01?11:05 AM America/Denver interval.
+Subsequent implementation, testing, live checking and waiting during this session
+are unmeasured and excluded rather than estimated. The audit adds two minutes, rounded from the recorded 11:47?11:49 AM interval;
+the intervening gap is excluded. No earlier project time is included.
+
+## November 24, 2026
+
+**Daily total recorded: 0 minutes (no sufficiently measured active interval).**
+
+| Work step | Recorded minutes |
+| --- | ---: |
+| Unmeasured guidance review, regression work and attempted checks | 0 |
+
+The session included long command and test waits; active work could not be
+separated reliably from those waits. It is therefore unmeasured and excluded
+from the total rather than estimated.
+
+## November 30, 2026
+
+**Daily total recorded: 15 minutes (elapsed-time estimates).**
+
+| Work step | Estimated minutes |
+| --- | ---: |
+| Review requested criteria, guidance and existing behavior | 1 |
+| Implement cache retry, analysis, chart and interface changes | 3 |
+| Run checks, review results and record acceptance evidence | 3 |
+| Review outstanding criteria and attempt rendered inspection | 1 |
+| Run bounded live API checks and record coverage | 2 |
+| Expand interaction coverage and rerun checks | 2 |
+| Review remaining criteria and browser availability | 1 |
+| Improve result presentation and verify synthetic journey | 2 |
+
+The estimate is rounded from the recorded 11:49:31–11:56:55 America/Denver
+interval. Parallel checks and overlapping work are counted once; the allocation
+among steps is estimated. Earlier activity is not included.
+The additional five minutes are rounded from 11:57:36–12:02:57, with the gap
+after the first interval excluded and overlapping checks counted once.
+The additional three minutes are rounded from 12:05:34–12:07:55, with the gap
+after the prior interval excluded and overlapping checks counted once.
+
+## December 5, 2026
+
+**Daily total recorded: 6 minutes (elapsed-time estimate).**
+
+| Work step | Estimated minutes |
+| --- | ---: |
+| Review acceptance evidence, Steam sources and workspace setup | 1 |
+| Reproduce and fix profile switching and refresh regressions | 1 |
+| Improve chart rendering and run verification | 2 |
+| Record acceptance evidence and prepare the local handoff | 1 |
+| Audit remaining criteria and verify the live Chrome journey | 1 |
+
+The estimate uses the recorded 6:56:19–7:02:33 PM America/Denver interval,
+with time spent solely waiting for environment setup and tool responses excluded.
+Concurrent work was counted once. Earlier and subsequent unmeasured activity is
+excluded.
+
+A separate follow-up used the recorded 7:09:25–7:09:31 PM America/Denver
+interval to verify the ignore rule and create `Backend/.env` from the placeholder
+template. This rounds to zero minutes and does not change the daily total.
+
+A second follow-up verified the local key entry, relaunched both services and
+opened the site. The recorded interval was 7:49:23–7:49:54 PM America/Denver.
+Active time after excluding tool waits was below one minute and is excluded
+from the rounded daily total.
+
+The live audit adds one estimated minute from the recorded 8:23:01–8:24:19 PM
+America/Denver interval, rounded after excluding time spent solely waiting for
+tools. Concurrent work was counted once.
+
+The ignore-rule audit followed from 9:07:37–9:08:14 PM America/Denver. It
+checked tracked files and available Git history, then updated and verified
+`.gitignore`. Active time after tool waits was below one minute and is excluded
+from the rounded daily total.

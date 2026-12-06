@@ -1,0 +1,12 @@
+.library-results {
+  overflow-wrap: anywhere;
+}
+
+.chart-scroll {
+  overflow-x: auto;
+}
+
+.chart-scroll img {
+  display: block;
+  max-width: none;
+}
