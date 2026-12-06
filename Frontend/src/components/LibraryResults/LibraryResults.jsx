@@ -1,5 +1,7 @@
 ﻿import { useEffect, useState } from 'react';
 
+import './LibraryResults.css';
+
 const post = async (path, body) => {
   const response = await fetch(path, {
     method: 'POST',
@@ -10,7 +12,7 @@ const post = async (path, body) => {
   return response.json();
 };
 
-export default function LibraryResults({ library, filterState }) {
+export default function LibraryResults({ library, filterState, journeyState }) {
   const localFilterState = useState({ name: '', status: 'all', genre: '', sort: 'name' });
   const [filters, setFilters] = filterState || localFilterState;
   const [resultState, setResultState] = useState(null);
@@ -18,7 +20,8 @@ export default function LibraryResults({ library, filterState }) {
   const [error, setError] = useState('');
   const [revision, setRevision] = useState(0);
   const [resultRevision, setResultRevision] = useState(0);
-  const [journey, setJourney] = useState('value');
+  const localJourneyState = useState('value');
+  const [journey, setJourney] = journeyState || localJourneyState;
   const resultKey = JSON.stringify([library.token, filters, revision, resultRevision]);
   const currentResult = resultState?.key === resultKey ? resultState : null;
   const data = currentResult?.data;
@@ -67,7 +70,7 @@ export default function LibraryResults({ library, filterState }) {
     }
   }
   return (
-    <section aria-label="Library analysis">
+    <section className="library-results" aria-label="Library analysis">
       <nav aria-label="Library sections">
         <a href="#library-filters">Filters</a>
         <a href="#statistics">Statistics</a>
@@ -92,15 +95,16 @@ export default function LibraryResults({ library, filterState }) {
         </div>
       )}
       <p>
-        Steam Store metadata is an undocumented public endpoint and may be incomplete. Region: US;
-        currency: USD. Missing values are unavailable.
+        Prices use the final US Steam Store price in USD for each game, including any active
+        discount returned by Steam. The public Store endpoint is undocumented and may omit prices or
+        genres.
       </p>
       <button type="button" onClick={retry} disabled={busy}>
         Retry enrichment
       </button>
       <h2 id="library-filters">Library filters</h2>
       <label htmlFor="search">Game name</label>
-      <input id="search" value={filters.name} onChange={change('name')} />
+      <input id="search" value={filters.name} maxLength={200} onChange={change('name')} />
       <label htmlFor="status">Play status</label>
       <select id="status" value={filters.status} onChange={change('status')}>
         <option value="all">All</option>
@@ -108,7 +112,7 @@ export default function LibraryResults({ library, filterState }) {
         <option value="unplayed">Unplayed</option>
       </select>
       <label htmlFor="genre">Genre</label>
-      <input id="genre" value={filters.genre} onChange={change('genre')} />
+      <input id="genre" value={filters.genre} maxLength={200} onChange={change('genre')} />
       <label htmlFor="sort">Sort</label>
       <select id="sort" value={filters.sort} onChange={change('sort')}>
         <option value="name">Name</option>
@@ -162,10 +166,12 @@ export default function LibraryResults({ library, filterState }) {
           )}
           {data.figures?.genres && (
             <figure>
-              <img
-                alt="Genre playtime chart; values are listed above"
-                src={`data:image/svg+xml,${encodeURIComponent(data.figures.genres)}`}
-              />
+              <div className="chart-scroll" role="region" aria-label="Genre chart" tabIndex="0">
+                <img
+                  alt="Genre playtime chart. The table above lists the values."
+                  src={`data:image/svg+xml,${encodeURIComponent(data.figures.genres)}`}
+                />
+              </div>
               <figcaption>
                 Top 10 genres from Steam metadata and recorded playtime, imported{' '}
                 {library.imported_at}. See the table for all values.
@@ -229,7 +235,7 @@ export default function LibraryResults({ library, filterState }) {
                         <tr key={row.appid}>
                           <th scope="row">
                             <a href={`https://store.steampowered.com/app/${row.appid}/`}>
-                              {row.name}
+                              {row.name || `App ${row.appid}`}
                             </a>
                           </th>
                           <td>{row.cost_per_hour.toFixed(2)}</td>
@@ -249,10 +255,12 @@ export default function LibraryResults({ library, filterState }) {
               )}
               {data.figures?.value && (
                 <figure>
-                  <img
-                    alt="Current-price cost per hour chart; values are listed above"
-                    src={`data:image/svg+xml,${encodeURIComponent(data.figures.value)}`}
-                  />
+                  <div className="chart-scroll" role="region" aria-label="Value chart" tabIndex="0">
+                    <img
+                      alt="Current-price cost per hour chart. The table above lists the values."
+                      src={`data:image/svg+xml,${encodeURIComponent(data.figures.value)}`}
+                    />
+                  </div>
                   <figcaption>
                     Top 10 games; US Steam Store prices in USD. Retrieval times are listed in the
                     table.
@@ -272,10 +280,16 @@ export default function LibraryResults({ library, filterState }) {
                 <ol>
                   {data.similar.map((row) => (
                     <li key={row.appid}>
-                      <a href={`https://store.steampowered.com/app/${row.appid}/`}>{row.name}</a>:{' '}
-                      Similarity {row.score.toFixed(2)}; {row.matches.join(', ')}. Played examples:{' '}
+                      <a href={`https://store.steampowered.com/app/${row.appid}/`}>
+                        {row.name || `App ${row.appid}`}
+                      </a>
+                      : Similarity {row.score.toFixed(2)}; {row.matches.join(', ')}. Played
+                      examples:{' '}
                       {row.examples
-                        .map((example) => `${example.name} (${example.minutes} minutes)`)
+                        .map(
+                          (example) =>
+                            `${example.name || 'Unnamed game'} (${example.minutes} minutes)`,
+                        )
                         .join(', ')}
                       .
                     </li>

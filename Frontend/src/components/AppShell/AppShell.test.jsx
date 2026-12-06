@@ -105,12 +105,20 @@ test('refresh preserves filters and changing profiles resets them', async () => 
   await user.type(profile, '76561198000000000');
   await user.click(screen.getByRole('button', { name: 'Load library' }));
   await user.type(await screen.findByLabelText('Game name'), 'Puzzle');
+  await user.click(await screen.findByRole('button', { name: 'Similar unplayed games' }));
   await user.click(screen.getByRole('button', { name: 'Refresh' }));
   expect(await screen.findByLabelText('Game name')).toHaveValue('Puzzle');
+  expect(await screen.findByRole('button', { name: 'Similar unplayed games' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   await user.clear(profile);
   await user.type(profile, '76561198000000001');
   await user.click(screen.getByRole('button', { name: 'Load library' }));
   expect(await screen.findByLabelText('Game name')).toHaveValue('');
+  expect(
+    await screen.findByRole('button', { name: 'Current-price value opportunities' }),
+  ).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('completes the synthetic import, enrichment, statistics and both picking views', async () => {

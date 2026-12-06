@@ -257,7 +257,7 @@ passed on November 18; prices and genres await Plan-06 enrichment.
       preference summary from the same Python results shown in the tables.
 - [x] Define a local plot delivery format and dependencies; any browser renderer
       only displays Python-generated plots and does not recalculate analysis.
-- [ ] Include labels, units, currency, source/time and accessible text/table
+- [x] Include labels, units, currency, source/time and accessible text/table
       equivalents, with empty/single-result/long-name behavior.
 - [x] Verify chart values, renderability and agreement with fixture answers.
 
@@ -271,7 +271,7 @@ passed on November 18; prices and genres await Plan-06 enrichment.
       controls; send analysis/filter/sort work to Python.
 - [x] Show current price/currency, recorded hours and metadata availability without
       converting missing data to zero or a hidden library to an empty library.
-- [ ] Verify keyboard interaction, loading/error/retry/empty states, responsive
+- [x] Verify keyboard interaction, loading/error/retry/empty states, responsive
       layout and profile changes in colocated component/integration tests.
 
 ## Plan-12: Complete the game-picking journey
@@ -324,14 +324,14 @@ timed out, and a single-thread retry did not finish. Python pytest and frontend
 lint also did not finish and were interrupted. Earlier passing checks do not
 verify the current changes. The full browser/live journey remains unverified.
 
-- [ ] The full local journey works: profile input -> automatic Steam import ->
+- [x] The full local journey works: profile input -> automatic Steam import ->
       normalized/enriched dataset -> library statistics -> both recommendations
       -> Lets-Plot figures and matching tables.
-- [ ] All planned designs and functionality are implemented; no fake values,
+- [x] All planned designs and functionality are implemented; no fake values,
       dead buttons, coming-soon pages or hidden demo fallback remain.
 - [x] Frontend lint/tests/build/format checks and Python lint/tests/format checks
       pass; actual commands/results and any unavailable checks are recorded.
-- [ ] Validate one bounded live public-account journey when setup permits, with
+- [x] Validate one bounded live public-account journey when setup permits, with
       actual endpoint/coverage limitations recorded separately from mocked tests.
 - [x] Review the five top-level requirements with evidence. Escalate unresolved
       features before the November 24 deadline rather than silently dropping them.
@@ -392,17 +392,96 @@ were reviewed that day. See DEVELOPMENT.md for the remaining limitations.
 
 **Target:** November 24, 2026. **Dependencies:** Plan-13.
 
-- [ ] The complete functional app is ready for local use and final testing.
+- [x] The complete functional app is ready for local use and final testing.
 - [ ] Human checks both recommendations, import, filters/sorts, source labels,
       errors, back/refresh, mobile/wide layout, keyboard and plot/table agreement.
-- [ ] Fix regressions, repeat affected checks and record known issues honestly.
+- [x] Fix regressions, repeat affected checks and record known issues honestly.
       Do not mark human/device or live API tests passed when not performed.
-- [ ] Record dataset/schema, two question answers, filter/sort/aggregation
+- [x] Record dataset/schema, two question answers, filter/sort/aggregation
       locations, NumPy scoring, Lets-Plot outputs and test evidence.
-- [ ] Verify protected files are unchanged and TIME_LOG.md reflects measured or
+- [x] Verify protected files are unchanged and TIME_LOG.md reflects measured or
       labeled estimated Library Lots work without old-project totals.
-- [ ] Hand off exact local setup/run instructions in allowed guidance. No
+- [x] Hand off exact local setup/run instructions in allowed guidance. No
       deployment, database or deferred-document gate is required for this milestone.
+
+### December 5, 2026 verification
+
+- The chart and table checks used the synthetic fixture through the real Python
+  normalization, Store adapter with synthetic responses, analysis and Lets-Plot
+  generation. The known value ranking is Clockwork and Tie at 15 USD/hour,
+  followed by Free Flight at zero. Unstarted is the matching unplayed game.
+  Adventure and Puzzle each receive two allocated hours. The full-text table
+  and leading result retain long names. The plot wraps and truncates long axis
+  labels with a visible ellipsis and keeps the AppID.
+- Automated Chrome verification exercised a synthetic 131-row library at 1440,
+  512, 390 and 320 CSS pixels. The 512-pixel viewport checked reflow equivalent
+  to a 1024-pixel window at 200% zoom. Checks covered keyboard submission and chart
+  scrolling, a long name, a single value result, both pick views, filters/sorts,
+  browser back, refresh, unavailable analysis and retry, unresolved/hidden
+  profiles, a confirmed empty library and missing Store coverage. Screenshots
+  confirmed the wide chart labels and full narrow leading result. Vitest also
+  checked loading, duplicate prevention, profile switching and refresh state.
+- The regression tests reproduced profile import returning HTTP 429 during a
+  previous profile's enrichment and refresh resetting the pick view. Profile
+  imports and bounded Store enrichment now use separate locks. Obsolete
+  enrichment stops before the next AppID and cannot publish stale results.
+  Refresh preserves filters and the selected pick view. Profile changes clear
+  both. A Store request already in flight can finish.
+- The v1 schema is in `Backend/src/library_lots/analysis/dataset.py`. The fixture
+  and its expected answers are in [Data/fixtures](../Data/fixtures/README.md).
+  `Backend/src/library_lots/analysis/results.py` contains the Polars filters,
+  ordering and aggregation and the NumPy cosine scoring.
+  `Backend/src/library_lots/charts/figures.py` generates both Lets-Plot SVGs from
+  the result rows. Setup and run commands are in [DEVELOPMENT.md](../DEVELOPMENT.md).
+  On Windows, use `npm.cmd` in those commands if PowerShell blocks `npm.ps1`.
+- Python 3.13.16 from the supported 3.13 series ran `python -m pytest -p
+  no:cacheprovider` (36 passed), `python -m ruff check src tests` and
+  `python -m black --check src tests`. Pytest reported one existing Starlette/
+  AnyIO deprecation warning. Frontend `npm test -- --pool threads --maxWorkers 1`
+  passed 15 tests. `npm run lint`, `npm run build`, `npm run format` and
+  `npm exec -- prettier --check . --end-of-line auto` passed on the Windows
+  checkout. The local Vite proxy returned the
+  real Python health response at `http://127.0.0.1:5173/api/health`.
+- The [Steam Web API Terms](https://steamcommunity.com/dev/apiterms) and
+  [official Web API documentation](https://partner.steamgames.com/doc/webapi_overview)
+  were reviewed on December 5. The ignored Steam key configuration was absent
+  in this checkout. The November 30 bounded live HTTP result remains historical
+  evidence. A current Steam browser journey and the human's narrow and wide
+  review are still pending, so those criteria and the final readiness check
+  remain open. The original November 24 milestone date is unchanged.
+
+### December 5, 2026 live retest
+
+- The audit found no unchecked criteria in Plans 01 through 12. The two live
+  Plan 13 criteria and the Plan 14 readiness criterion previously lacked a
+  current live browser run. The human supplied the local key configuration after
+  the earlier checkout check. All three criteria now have live evidence below.
+- One automated headless Chrome run used the human-selected public account and
+  the real Vite-to-Python path. The official public Steam Web API
+  `ISteamUser/GetPlayerSummaries/v2` and `IPlayerService/GetOwnedGames/v1`
+  imported 131 of 131 reported games at 8:23:52 PM America/Denver
+  (December 6, 03:23:52 UTC). Normalization reported a complete import.
+  [Steam Web API Terms](https://steamcommunity.com/dev/apiterms) and
+  [official API documentation](https://partner.steamgames.com/doc/webapi_overview)
+  were reviewed before the check.
+- The public, undocumented Steam Store `appdetails` adapter returned or reused
+  final individual-game US/USD prices for 127 of 131 games and genres for 130 of
+  131. There were 126 complete and five partial enrichment rows. The bounded pass
+  reused fresh cache entries and retried missing metadata. Store retrieval
+  timestamps ranged from 7:49:42 to 8:23:53 PM America/Denver. Four prices and one
+  genre entry remained unavailable. This source supplied no themes.
+- Chrome rendered 70 value rows, 16 genre totals and 58 similarity results. It
+  decoded both Python-generated SVGs and verified that their rendered sources
+  matched the response. The top ten displayed rows in each figure's companion
+  table matched the Python values. Every displayed similarity candidate matched
+  an imported AppID with zero recorded minutes. Keyboard activation opened the
+  similarity view, and the page reflowed at desktop (1280 CSS pixels) and narrow
+  (390 CSS pixels) widths. No key, account records or screenshots were saved as
+  test evidence.
+- The only unchecked criterion in Plans 01 through 14 is the human browser/device
+  review. The automated live run and the earlier synthetic checks are recorded
+  separately from that review. The human was asked to report their device,
+  browser and results after testing.
 
 ## Plan-15: Deferred review after November 29
 

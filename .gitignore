@@ -2,6 +2,8 @@
 .env
 .env.*
 .envrc
+.envrc.*
+*.env
 !.env.example
 !.env.*.example
 # Backend secrets are intentionally explicit as well as covered by the rules above.
@@ -15,6 +17,12 @@
 _netrc
 .authinfo
 .authinfo.gpg
+.git-credentials
+.git-credentials.*
+.netrc.*
+_netrc.*
+.npmrc.*
+.pypirc.*
 .npmrc.local
 .pypirc.local
 .python-version.local
@@ -23,12 +31,23 @@ secrets/
 .credentials/
 .aws/
 .ssh/
+.config/gh/hosts.yml
+.codex/auth.json
+.codex/history.jsonl
+.codex/sessions/
+.codex/archived_sessions/
 credentials.json
 service-account*.json
 id_rsa
+id_dsa
+id_ecdsa
 id_ed25519
+id_ecdsa_sk
+id_ed25519_sk
 *.pem
 *.key
+*.ppk
+*.pkcs12
 *.p12
 *.pfx
 *.jks
@@ -84,16 +103,23 @@ test-results/
 playwright-report/
 blob-report/
 .nyc_output/
+**/playwright/.auth/
+**/playwright/.cache/
+browser-profile/
+browser-profiles/
 
 # Local Steam imports, caches, exports and account-specific plots
 # Keep source datasets and synthetic Data/fixtures/ eligible for Git.
 /Data/raw/
+/Data/private/
 /Data/imports/
 /Data/snapshots/
 /Data/cache/
 /Data/exports/
 /Data/plots/
 /Backend/data/
+/Backend/imports/
+/Backend/snapshots/
 /Backend/cache/
 /Backend/exports/
 /Backend/plots/
@@ -119,6 +145,7 @@ backups/
 # Local diagnostics and scratch files
 *.log
 *.har
+*.trace
 *.stackdump
 *.dmp
 *.pid

@@ -85,8 +85,10 @@ def test_figures_render_from_fixture_results():
     assert figures(analyze([])) == {}
     single = analyze(fixture()[:1])
     single["value"][0]["name"] = "A very long game title " * 5
-    assert "\n" in chart_data(single)[0]["game"][0]
-    assert "<svg" in figures(single)["value"]
+    label = chart_data(single)[0]["game"][0]
+    assert label.startswith("101 · ")
+    assert len(label.splitlines()) == 3 and label.endswith("…")
+    assert "A very long" in figures(single)["value"]
 
 
 def test_similarity_missing_metadata_and_ties():

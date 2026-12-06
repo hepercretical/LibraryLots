@@ -99,7 +99,7 @@ def metadata(appid, fetch=fetch_app):
     return result
 
 
-def enrich(rows, fetch=fetch_app):
+def enrich(rows, fetch=fetch_app, *, stop=None):
     """Sequential requests limit concurrency; unavailable rows can be retried on refresh."""
     output = [None] * len(rows)
     limited = False
@@ -108,6 +108,8 @@ def enrich(rows, fetch=fetch_app):
         enumerate(rows), key=lambda item: item[1].get("enrichment_status") != "not_requested"
     )
     for index, row in ordered:
+        if stop is not None and stop():
+            return rows
         with _lock:
             cached = _cache.get(row["appid"])
             cache_valid = bool(cached and time.monotonic() - cached[0] < TTL)

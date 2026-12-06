@@ -1,3 +1,6 @@
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
+
 from fastapi.testclient import TestClient
 
 from library_lots.api import app as api
@@ -51,7 +54,9 @@ def test_snapshot_enrichment_uses_only_imported_appids(monkeypatch):
         },
     )
     seen = []
-    monkeypatch.setattr(store, "enrich", lambda rows: seen.extend(r["appid"] for r in rows) or rows)
+    monkeypatch.setattr(
+        store, "enrich", lambda rows, *, stop: seen.extend(r["appid"] for r in rows) or rows
+    )
     token = client.post("/api/library/import", json={"profile": "synthetic"}).json()["token"]
     response = client.post("/api/library/enrich", json={"token": token, "games": [{"appid": 999}]})
     assert response.status_code == 200 and seen == [77]
@@ -84,6 +89,45 @@ def test_analysis_endpoint_filters_snapshot(monkeypatch):
     assert client.post("/api/library/analyze", json={"token": "old"}).status_code == 409
 
 
+def test_switch_profile_while_store_enrichment_is_in_flight(monkeypatch):
+    from library_lots.steam import store
+
+    monkeypatch.setattr(
+        api,
+        "import_library",
+        lambda profile: {
+            "name": profile,
+            "imported_at": "time",
+            "games": [{"appid": int(profile), "name": profile, "playtime_forever": 0}],
+            "partial": False,
+        },
+    )
+    started, release = Event(), Event()
+
+    def wait_for_switch(rows, *, stop):
+        started.set()
+        assert release.wait(5)
+        assert stop()
+        return rows
+
+    monkeypatch.setattr(store, "enrich", wait_for_switch)
+    first = client.post("/api/library/import", json={"profile": "91"}).json()["token"]
+    with ThreadPoolExecutor(max_workers=1) as worker:
+        previous = worker.submit(client.post, "/api/library/enrich", json={"token": first})
+        try:
+            assert started.wait(5)
+            response = client.post("/api/library/import", json={"profile": "92"})
+            assert response.status_code == 200
+            second = response.json()["token"]
+        finally:
+            release.set()
+        assert previous.result(timeout=5).status_code == 409
+
+    assert client.post("/api/library/analyze", json={"token": first}).status_code == 409
+    current = client.post("/api/library/analyze", json={"token": second}).json()
+    assert [row["appid"] for row in current["games"]] == [92]
+
+
 def test_synthetic_import_to_enriched_analysis(monkeypatch):
     from library_lots.steam import store
 
@@ -107,12 +151,13 @@ def test_synthetic_import_to_enriched_analysis(monkeypatch):
     monkeypatch.setattr(
         store,
         "enrich",
-        lambda rows: real_enrich(
+        lambda rows, *, stop: real_enrich(
             rows,
             lambda _: {
                 "price_overview": {"currency": "USD", "final": 500},
                 "genres": [{"description": "Puzzle"}],
             },
+            stop=stop,
         ),
     )
     token = client.post("/api/library/import", json={"profile": "synthetic"}).json()["token"]

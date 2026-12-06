@@ -18,6 +18,7 @@ export default function AppShell() {
   const [error, setError] = useState('');
   const [library, setLibrary] = useState(null);
   const filterState = useState({ name: '', status: 'all', genre: '', sort: 'name' });
+  const journeyState = useState('value');
   const request = useRef(null);
   async function load(event) {
     event.preventDefault();
@@ -80,6 +81,7 @@ export default function AppShell() {
               }
               setLibrary(null);
               filterState[1]({ name: '', status: 'all', genre: '', sort: 'name' });
+              journeyState[1]('value');
               setError('');
               setProfile(event.target.value);
             }}
@@ -109,7 +111,11 @@ export default function AppShell() {
             </p>
             {library.partial && <p>Some game details were unavailable; this import is partial.</p>}
             {library.token && library.games.length > 0 && (
-              <LibraryResults library={library} filterState={filterState} />
+              <LibraryResults
+                library={library}
+                filterState={filterState}
+                journeyState={journeyState}
+              />
             )}
             {library.games.length === 0 ? (
               <p>

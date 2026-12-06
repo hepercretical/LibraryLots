@@ -153,3 +153,38 @@ The additional five minutes are rounded from 11:57:36–12:02:57, with the gap
 after the first interval excluded and overlapping checks counted once.
 The additional three minutes are rounded from 12:05:34–12:07:55, with the gap
 after the prior interval excluded and overlapping checks counted once.
+
+## December 5, 2026
+
+**Daily total recorded: 6 minutes (elapsed-time estimate).**
+
+| Work step | Estimated minutes |
+| --- | ---: |
+| Review acceptance evidence, Steam sources and workspace setup | 1 |
+| Reproduce and fix profile switching and refresh regressions | 1 |
+| Improve chart rendering and run verification | 2 |
+| Record acceptance evidence and prepare the local handoff | 1 |
+| Audit remaining criteria and verify the live Chrome journey | 1 |
+
+The estimate uses the recorded 6:56:19–7:02:33 PM America/Denver interval,
+with time spent solely waiting for environment setup and tool responses excluded.
+Concurrent work was counted once. Earlier and subsequent unmeasured activity is
+excluded.
+
+A separate follow-up used the recorded 7:09:25–7:09:31 PM America/Denver
+interval to verify the ignore rule and create `Backend/.env` from the placeholder
+template. This rounds to zero minutes and does not change the daily total.
+
+A second follow-up verified the local key entry, relaunched both services and
+opened the site. The recorded interval was 7:49:23–7:49:54 PM America/Denver.
+Active time after excluding tool waits was below one minute and is excluded
+from the rounded daily total.
+
+The live audit adds one estimated minute from the recorded 8:23:01–8:24:19 PM
+America/Denver interval, rounded after excluding time spent solely waiting for
+tools. Concurrent work was counted once.
+
+The ignore-rule audit followed from 9:07:37–9:08:14 PM America/Denver. It
+checked tracked files and available Git history, then updated and verified
+`.gitignore`. Active time after tool waits was below one minute and is excluded
+from the rounded daily total.
